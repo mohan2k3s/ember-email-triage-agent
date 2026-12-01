@@ -1,0 +1,195 @@
+{
+  "brand_domain_hints": [
+    {
+      "brand": "chase",
+      "legit_domains": [
+        "chase.com",
+        "jpmorganchase.com"
+      ]
+    },
+    {
+      "brand": "fedex",
+      "legit_domains": [
+        "fedex.com"
+      ]
+    },
+    {
+      "brand": "netflix",
+      "legit_domains": [
+        "netflix.com"
+      ]
+    },
+    {
+      "brand": "paypal",
+      "legit_domains": [
+        "paypal.com"
+      ]
+    },
+    {
+      "brand": "amazon",
+      "legit_domains": [
+        "amazon.com"
+      ]
+    },
+    {
+      "brand": "apple",
+      "legit_domains": [
+        "apple.com",
+        "icloud.com"
+      ]
+    },
+    {
+      "brand": "walmart",
+      "legit_domains": [
+        "walmart.com"
+      ]
+    },
+    {
+      "brand": "bank of america",
+      "legit_domains": [
+        "bankofamerica.com",
+        "bofa.com"
+      ]
+    },
+    {
+      "brand": "microsoft",
+      "legit_domains": [
+        "microsoft.com",
+        "outlook.com",
+        "live.com",
+        "microsoftonline.com"
+      ]
+    },
+    {
+      "brand": "google",
+      "legit_domains": [
+        "google.com",
+        "gmail.com"
+      ]
+    },
+    {
+      "brand": "usps",
+      "legit_domains": [
+        "usps.com"
+      ]
+    },
+    {
+      "brand": "ups",
+      "legit_domains": [
+        "ups.com"
+      ]
+    },
+    {
+      "brand": "irs",
+      "legit_domains": [
+        "irs.gov"
+      ]
+    },
+    {
+      "brand": "docusign",
+      "legit_domains": [
+        "docusign.com",
+        "docusign.net"
+      ]
+    },
+    {
+      "brand": "norton",
+      "legit_domains": [
+        "norton.com"
+      ]
+    },
+    {
+      "brand": "mcafee",
+      "legit_domains": [
+        "mcafee.com"
+      ]
+    },
+    {
+      "brand": "wells fargo",
+      "legit_domains": [
+        "wellsfargo.com"
+      ]
+    },
+    {
+      "brand": "american express",
+      "legit_domains": [
+        "americanexpress.com",
+        "aexp.com"
+      ]
+    },
+    {
+      "brand": "facebook",
+      "legit_domains": [
+        "facebook.com",
+        "facebookmail.com",
+        "meta.com"
+      ]
+    },
+    {
+      "brand": "coinbase",
+      "legit_domains": [
+        "coinbase.com"
+      ]
+    }
+  ],
+  "description": "SAMPLE rulebook for the public release — same schema as the production rulebook, with shortened example lists and default thresholds. The tuned production rulebook and all learning data stay private on the owner's machines and are NOT shipped in the public repo.",
+  "discovery": {
+    "enabled": true,
+    "min_messages": 5,
+    "top_n": 10
+  },
+  "labels": {
+    "Dangerous": {
+      "meaning": "This email is very likely a scam. Do not click anything in it.",
+      "reason_template": "This looks like a fake email pretending to be {brand_or_sender}. It tries to make you {ask}. Real companies never ask for this by email. Do not click anything in it — delete it, and if you are worried, contact the company using the number on your card or their real website."
+    },
+    "Safe": {
+      "meaning": "This email looks genuine and safe.",
+      "reason_template": "This looks like a real email from {sender}. No scam tricks were found in it."
+    },
+    "Suspicious": {
+      "meaning": "This email has some warning signs. Be careful with it.",
+      "reason_template": "Be careful: this email from {sender} has warning signs ({signals}). Do not click its links. If you are unsure, open the company's real app or website yourself and check there."
+    }
+  },
+  "never_opened": {
+    "min_messages": 5,
+    "reason_template": "You have never opened any email from {sender} ({count} emails in the last {window_days} days), so all of them were put in Bulk-clear. Nothing you actually read was touched.",
+    "window_days": 180
+  },
+  "phishing_signals": {
+    "credential_request": [
+      "verify your account",
+      "verify your identity",
+      "confirm your password",
+      "confirm your details",
+      "unusual activity",
+      "grant access",
+      "device code",
+      "enter your password"
+    ],
+    "link_lures": [
+      "click here",
+      "click the link",
+      "tap here",
+      "click below"
+    ],
+    "payment_request": [
+      "provide your card",
+      "enter your card",
+      "update your payment",
+      "confirm your card"
+    ],
+    "urgency": [
+      "act now",
+      "within 24 hours",
+      "within 48 hours",
+      "immediately"
+    ]
+  },
+  "spam": {
+    "gmail_label": "SPAM",
+    "reason_template": "Gmail already checked this email and marked it as spam, so it was put in Bulk-clear."
+  },
+  "version": 1
+}

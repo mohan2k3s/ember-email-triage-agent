@@ -1,0 +1,21 @@
+# Cost trace logs (generated per run; the submission trace gets copied in deliberately)
+trace*.jsonl
+*.trace.jsonl
+logs/
+
+# Family-run outputs (per-mailbox results are private to each mailbox owner)
+out/
+
+# Python
+__pycache__/
+*.pyc
+
+# Secrets / local env
+.env
+.env.*
+
+# PRIVATE — never ship in the public repo (user rule, Nov 25, 2026:
+# public repo ships the SAMPLE rulebook only; tuned production rulebook,
+# learning data and real inbox data stay on the user's machines)
+src/dataset.json
+results-live-*.json
